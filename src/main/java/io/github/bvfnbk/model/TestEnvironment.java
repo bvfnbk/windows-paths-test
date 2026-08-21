@@ -32,7 +32,7 @@ public record TestEnvironment(
 
         UnaryOperator<String> filter = original -> original.replace(
                 "__FIXTURE_ROOT__",
-                base.toString()
+                base.toString().replace("\\", "\\\\")
         );
 
         LOGGER.info("Copying application files...");
