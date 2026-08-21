@@ -1,0 +1,20 @@
+---
+name: Windows Test
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-java@v2
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Java version
+        run: java -version
+      - name: Maven version
+        run: mvn -version
+      - run: mvn test
