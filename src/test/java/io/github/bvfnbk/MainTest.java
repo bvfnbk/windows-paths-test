@@ -1,5 +1,6 @@
 package io.github.bvfnbk;
 
+import io.github.bvfnbk.model.Configuration;
 import io.github.bvfnbk.model.TestEnvironment;
 import io.github.bvfnbk.util.SystemEnvironment;
 import org.junit.jupiter.api.AfterEach;
@@ -43,6 +44,9 @@ class MainTest {
             );
 
             assertThat(properties).isNotEmpty();
+
+            var configuration = Configuration.from(properties);
+            configuration.printStatus();
         }
     }
 }
