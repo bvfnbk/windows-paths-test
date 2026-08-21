@@ -1,4 +1,4 @@
-package io.github.bvfnbk;
+package io.github.bvfnbk.model.application;
 
 import io.github.bvfnbk.util.RecursiveDeleteVisitor;
 import org.slf4j.Logger;
@@ -13,20 +13,20 @@ import static io.github.bvfnbk.util.Fn.*;
 import static java.nio.file.Files.isDirectory;
 import static java.nio.file.Files.walkFileTree;
 
-public record ApplicationDirectories(String name, Path base) {
-    private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationDirectories.class);
+public record Directories(String name, Path base) {
+    private static final Logger LOGGER = LoggerFactory.getLogger(Directories.class);
 
-    public ApplicationDirectories {
+    public Directories {
         notNull(name, () -> "Name cannot be null");
         notNull(base, () -> "Base path cannot be null");
         require(isDirectory(base), () ->
                 "Base path %s does not exist/is a file rather than a directory.".formatted(base));
     }
 
-    public static ApplicationDirectories create(String name, Path base) {
+    public static Directories create(String name, Path base) {
         LOGGER.info("Creating application directories for name: {}, base: {}", name, base);
-        var applicationDirectories = new ApplicationDirectories(name, base);
-        applicationDirectories.all().forEach(ApplicationDirectories::createApplicationDirectory);
+        var applicationDirectories = new Directories(name, base);
+        applicationDirectories.all().forEach(Directories::createApplicationDirectory);
         return applicationDirectories;
     }
 
@@ -60,7 +60,7 @@ public record ApplicationDirectories(String name, Path base) {
     }
 
     public Stream<Path> all() {
-        return Stream.of(config(), data(), logs(), cache(), temp());
+        return streamOf(config(), data(), logs(), cache(), temp());
     }
 
     public void delete() throws IOException {
