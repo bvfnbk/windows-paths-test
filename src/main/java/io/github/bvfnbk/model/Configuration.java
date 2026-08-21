@@ -61,6 +61,9 @@ public record Configuration(
         if (Files.isDirectory(value)) {
             return "%s exists and is a directory.".formatted(name);
         }
-        return "%s appears to exist but type is not supported.".formatted(name);
+        if (Files.exists(value)) {
+            return "%s appears to exist but type is not supported.".formatted(name);
+        }
+        return "%s does not exist and type is not supported.".formatted(name);
     }
 }
