@@ -3,12 +3,12 @@ package io.github.bvfnbk.model;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Properties;
 
 import static io.github.bvfnbk.util.Fn.listOf;
+import static java.nio.file.Files.*;
 import static java.util.Optional.ofNullable;
 
 public record Configuration(
@@ -55,13 +55,13 @@ public record Configuration(
         if (value == null) {
             return "%s is null.".formatted(name);
         }
-        if (Files.isRegularFile(value)) {
+        if (isRegularFile(value)) {
             return "%s exists and is a regular file.".formatted(name);
         }
-        if (Files.isDirectory(value)) {
+        if (isDirectory(value)) {
             return "%s exists and is a directory.".formatted(name);
         }
-        if (Files.exists(value)) {
+        if (exists(value)) {
             return "%s appears to exist but type is not supported.".formatted(name);
         }
         return "%s does not exist and type is not supported.".formatted(name);
